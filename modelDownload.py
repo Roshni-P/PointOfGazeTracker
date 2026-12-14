@@ -1,10 +1,14 @@
+import os
 import urllib.request
 
-# Available ONNX filenames in the 'weights' release:
-# - mobileone_s0_gaze.onnx (4.74 MB - fastest)
-# - mobilenetv2_gaze.onnx  (9.34 MB - lightweight)
-# - resnet18_gaze.onnx     (43.0 MB - balanced)
-# - resnet34_gaze.onnx     (81.5 MB - higher accuracy)
+# Face detection model
+model_name = "face_detection_yunet_2023mar.onnx"
+url = f"https://github.com/opencv/opencv_zoo/raw/main/models/face_detection_yunet/{model_name}"
+
+print(f"Downloading {model_name}...")
+urllib.request.urlretrieve(url, model_name)
+
+# Gaze detection model
 # - resnet50_gaze.onnx     (91.0 MB - highest accuracy)
 
 model_name = "resnet50_gaze.onnx"
