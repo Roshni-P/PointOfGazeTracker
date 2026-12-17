@@ -27,6 +27,7 @@ while True:
     # Inference
     _,faces = detector.detect(frame)
 
+    # o/p: 0-3:bbox coords; 4-13:face landmarks; 14:confidence
     if faces is not None:
         for face in faces:
             x,y,w,h = face[:4].astype(int)
@@ -42,6 +43,7 @@ while True:
 
     cv2.imshow("YuNet Face detection", frame)
 
+    # Press 'q' to quit
     if cv2.waitKey(1) & 0xFF==ord("q"):
         break
 
