@@ -27,6 +27,7 @@ while True:
     # Inference
     _,faces = detector.detect(frame)
 
+    faceBBox = None
     # o/p: 0-3:bbox coords; 4-13:face landmarks; 14:confidence
     if faces is not None:
         for face in faces:
@@ -40,8 +41,18 @@ while True:
             for lx,ly in landmarks:
                 cv2.circle(frame, (lx,ly),3,(0,255,0),-1)
 
+            # crop the bbox
+            x1 = max(0,x)
+            y1 = max(0,y)
+            x2 = min(width, x+w)
+            y2 = min(height, y+h)
+            temp = frame[y1:y2, x1:x2]
+            if temp.size > 0:
+                faceBBox = temp
 
     cv2.imshow("YuNet Face detection", frame)
+    if faceBBox is not None:
+        cv2.imshow("Cropped Face", faceBBox)
 
     # Press 'q' to quit
     if cv2.waitKey(1) & 0xFF==ord("q"):
@@ -49,3 +60,5 @@ while True:
 
 video.release()
 cv2.destroyAllWindows()
+
+void transmitImage()
